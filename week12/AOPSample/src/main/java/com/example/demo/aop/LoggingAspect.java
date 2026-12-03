@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class LoggingAspect {
 
-    //@Before("execution(* com.example.demo.service.TargetService.*(..))")
+    @Before("execution(* com.example.demo.service.TargetService.*(..))")
     public void beforeAdvice(JoinPoint joinPoint) {
         LocalDateTime startTime = LocalDateTime.now(); // 현재 날짜 및 시간 가져오기
         String formattedTime = startTime.format(DateTimeFormatter.ofPattern("HH:mm:ss:SSS"));
@@ -33,7 +33,7 @@ public class LoggingAspect {
         System.out.println("메서드 종료: " + formattedTime);
     }
 
-    @Around("execution(* com.example.demo.service.TargetService.*(..))")
+    //@Around("execution(* com.example.demo.service.TargetService.*(..))")
     public Object aroundAdvice(ProceedingJoinPoint joinPoint) throws Throwable {
         long startTime = System.currentTimeMillis();
         System.out.println("=====【 @Around : 전 】=====");
